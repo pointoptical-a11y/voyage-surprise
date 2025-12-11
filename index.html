@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Énigme Surprise</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { 
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; 
+      max-width:700px; 
+      margin:40px auto; 
+      padding:20px; 
+      line-height:1.6; 
+      background:#f8f8f8;
+    }
+    .card {
+      background:white;
+      border-radius:12px;
+      padding:25px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    }
+    h1 { margin-top:0; }
+    input[type="text"] {
+      width:100%; 
+      padding:12px; 
+      font-size:18px; 
+      margin-top:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+    button {
+      margin-top:15px; 
+      padding:12px 18px; 
+      font-size:17px;
+      cursor:pointer;
+      border:none;
+      background:#0078ff;
+      color:white;
+      border-radius:8px;
+    }
+    .result {
+      margin-top:20px;
+      padding:18px;
+      border-radius:10px;
+      display:none;
+    }
+    .success {
+      background:#e8fff1;
+      border:1px solid #b6e9c2;
+    }
+    .fail {
+      background:#ffecec;
+      border:1px solid #f5bcbc;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>🧩 Énigme Surprise</h1>
+
+    <p><strong>Je commence quand on part,<br>
+    je grandis sur la route,<br>
+    et je finis en souvenir.<br>
+    Qui suis-je ?</strong></p>
+
+    <p style="color:#666; font-size:14px;">
+      Indice : On en fait un quand on découvre un nouveau pays.
+    </p>
+
+    <label for="answer">Ta réponse :</label>
+    <input id="answer" type="text" autocomplete="off" placeholder="Tape ta réponse ici..." />
+
+    <button id="check">Vérifier</button>
+
+    <div id="result-success" class="result success"></div>
+    <div id="result-fail" class="result fail"></div>
+  </div>
+
+  <script>
+    const correctAnswer = "voyage";
+    const giftText =
+      "🎉 Bravo Ilana & Liora ! Tu as trouvé : un VOYAGE !<br><br>" +
+      "Et pas n’importe lequel…<br><br>" +
+      "<strong>On part en Israël tous ensemble ! 🇮🇱✈️</strong><br><br>" +
+      "Préparez-vous pour une aventure incroyable, des souvenirs magnifiques et un voyage inoubliable.";
+
+    const failText = "Ce n'est pas la bonne réponse… essaie encore !";
+
+    const answerInput = document.getElementById('answer');
+    const checkBtn = document.getElementById('check');
+    const successDiv = document.getElementById('result-success');
+    const failDiv = document.getElementById('result-fail');
+
+    function normalize(s){ return String(s||"").trim().toLowerCase(); }
+
+    checkBtn.addEventListener('click', ()=>{
+      const guess = normalize(answerInput.value);
+      if(!guess){
+        failDiv.textContent = "Écris une réponse 🙂";
+        failDiv.style.display = "block";
+        successDiv.style.display = "none";
+        return;
+      }
+
+      if(guess === normalize(correctAnswer)){
+        successDiv.innerHTML = giftText;
+        successDiv.style.display = "block";
+        failDiv.style.display = "none";
+      } else {
+        failDiv.textContent = failText;
+        failDiv.style.display = "block";
+        successDiv.style.display = "none";
+      }
+    });
+
+    answerInput.addEventListener('keydown', e=>{
+      if(e.key === "Enter") checkBtn.click();
+    });
+  </script>
+</body>
+</html>
